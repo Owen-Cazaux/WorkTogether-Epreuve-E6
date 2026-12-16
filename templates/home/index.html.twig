@@ -32,6 +32,7 @@
                         <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_nos_offres') }}">Nos offres</a>
                         {% if app.user %}
                             <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_unites') }}">Mes unités</a>
+                            <a class="hover:text-brand max-sm:hidden" href="{{ path('app_pannier') }}">Mon pannier</a>
                             <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_profil') }}">Mon profil</a>
                             <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-md:text-[10px] max-sm:px-[7px] max-sm:py-2" href="{{ logout_path() }}">Déconnexion</a>
                         {% else %}
