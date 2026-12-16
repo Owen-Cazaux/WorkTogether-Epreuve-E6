@@ -3,174 +3,174 @@
 {% block title %}WorkTogether — Votre infrastructure, en toute sérénité{% endblock %}
 
 {% block body %}
-    <div class="home-shell">
-        <aside class="home-sidebar" aria-label="Navigation secondaire">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
-                <span class="brand-mark" aria-hidden="true">W</span>
+    <div class="grid min-h-screen grid-cols-[252px_minmax(0,1fr)] bg-[#f7f9f6] max-2xl:grid-cols-[210px_minmax(0,1fr)] max-md:block">
+        <aside class="sticky top-0 flex h-screen flex-col border-r border-[#e2e9e3] bg-white px-6 pt-[38px] pb-[26px] max-md:static max-md:grid max-md:h-auto max-md:grid-cols-[1fr_auto] max-md:gap-x-[18px] max-md:gap-y-3 max-md:border-r-0 max-md:border-b max-md:px-5 max-md:pt-[15px] max-md:pb-3" aria-label="Navigation secondaire">
+            <a class="inline-flex items-center gap-2.5 self-start text-[19px] font-extrabold tracking-[-0.8px] max-md:col-[1] max-md:row-[1] max-sm:text-[16px]" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
+                <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
                 <span>WorkTogether</span>
             </a>
 
-            <div class="sidebar-title">
-                <p>Votre partenaire</p>
-                <h2>Infrastructure<br>en toute sérénité</h2>
+            <div class="relative isolate -mx-6 mt-[42px] mb-[34px] overflow-hidden border-b border-[#e6eee7] bg-[linear-gradient(145deg,#edf6ef,#f8fbf7)] px-6 pt-[25px] pb-7 after:absolute after:-right-10 after:-bottom-[75px] after:-z-1 after:h-[125px] after:w-[200px] after:-rotate-[17deg] after:rounded-full after:border after:border-[#c9dfcf] after:content-[''] max-md:hidden">
+                <p class="mb-2.5 text-[9px] font-bold tracking-[1.4px] text-[#638071] uppercase">Votre partenaire</p>
+                <h2 class="text-[21px] tracking-[-0.7px]">Infrastructure<br>en toute sérénité</h2>
             </div>
 
-            <nav class="sidebar-nav" aria-label="Navigation de la page">
-                <p class="sidebar-nav-title">Découvrir</p>
-                <a class="sidebar-link sidebar-link-active" href="#home">Accueil</a>
-                <a class="sidebar-link" href="#engagements">À propos</a>
-                <a class="sidebar-link" href="#contact">Nous contacter</a>
+            <nav class="grid gap-[7px] max-md:col-span-full max-md:row-[2] max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-1" aria-label="Navigation de la page">
+                <p class="mb-[7px] ml-3 text-[9px] font-bold tracking-[1.4px] text-[#638071] uppercase max-md:hidden">Découvrir</p>
+                <a class="rounded-[7px] bg-[#edf5ef] px-3 py-[11px] text-[12px] font-semibold text-brand max-md:px-2.5 max-md:py-2 max-md:text-[11px]" href="#home">Accueil</a>
+                <a class="rounded-[7px] px-3 py-[11px] text-[12px] font-semibold text-nav hover:bg-[#edf5ef] hover:text-brand max-md:px-2.5 max-md:py-2 max-md:text-[11px]" href="#engagements">À propos</a>
+                <a class="rounded-[7px] px-3 py-[11px] text-[12px] font-semibold text-nav hover:bg-[#edf5ef] hover:text-brand max-md:px-2.5 max-md:py-2 max-md:text-[11px]" href="#contact">Nous contacter</a>
             </nav>
 
-            <p class="sidebar-note">La technologie, en mieux.</p>
+            <p class="mt-auto mb-0 border-t border-line-soft pt-[18px] text-[10px] text-[#7b8780] max-md:hidden">La technologie, en mieux.</p>
         </aside>
 
-        <div class="home-main">
-            <header class="site-header">
-                <nav class="navigation home-navigation" aria-label="Navigation principale">
-                    <div class="nav-links home-nav-links">
-                        <a href="{{ path('app_nos_offres') }}">Nos offres</a>
+        <div class="min-w-0">
+            <header class="relative z-[2] bg-[#f7f9f6]">
+                <nav class="mx-auto flex h-[100px] w-[min(1160px,calc(100%-72px))] items-center justify-end max-2xl:w-[calc(100%-40px)] max-md:h-auto max-md:min-h-[72px] max-md:py-3 max-sm:flex-wrap max-sm:gap-2" aria-label="Navigation principale">
+                    <div class="flex items-center gap-[25px] rounded-[14px] border border-[#e2e9e3] bg-white px-5 py-[13px] text-[13px] font-semibold text-nav max-2xl:gap-3.5 max-md:w-full max-md:flex-wrap max-md:justify-center max-md:gap-[7px] max-md:p-[9px]">
+                        <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_nos_offres') }}">Nos offres</a>
                         {% if app.user %}
-                            <a href="{{ path('app_unites') }}">Mes unités</a>
-                            <a href="{{ path('app_profil') }}">Mon profil</a>
-                            <a class="nav-login" href="{{ logout_path() }}">Déconnexion</a>
+                            <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_unites') }}">Mes unités</a>
+                            <a class="hover:text-brand max-md:text-[10px]" href="{{ path('app_profil') }}">Mon profil</a>
+                            <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-md:text-[10px] max-sm:px-[7px] max-sm:py-2" href="{{ logout_path() }}">Déconnexion</a>
                         {% else %}
-                            <a class="nav-login" href="{{ path('app_connexion') }}">Connexion</a>
-                            <a class="nav-register" href="{{ path('app_inscription') }}">Inscription</a>
+                            <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-md:text-[10px] max-sm:px-[7px] max-sm:py-2" href="{{ path('app_connexion') }}">Connexion</a>
+                            <a class="rounded-[7px] border border-brand bg-brand px-[13px] py-2.5 text-white hover:bg-brand-dark max-md:text-[10px] max-sm:px-[7px] max-sm:py-2" href="{{ path('app_inscription') }}">Inscription</a>
                         {% endif %}
                     </div>
                 </nav>
             </header>
 
-    <main class="home-content">
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> L'infrastructure qui vous accompagne</p>
-                <h1>Votre informatique.<br><span>En toute sérénité.</span></h1>
-                <p class="hero-description">
+    <main class="pb-5">
+        <section class="mx-auto grid min-h-[390px] w-[min(1160px,calc(100%-72px))] grid-cols-[1fr_0.85fr] items-center gap-6 overflow-hidden rounded-[21px] border border-[#dce8df] bg-[radial-gradient(ellipse_at_82%_50%,rgba(151,198,163,0.33),transparent_40%),linear-gradient(120deg,#eaf4ec,#f5f8f3_68%,#e8f2ea)] px-[46px] py-[43px] max-2xl:w-[calc(100%-40px)] max-2xl:px-7 max-2xl:py-[35px] max-md:min-h-0 max-md:grid-cols-1 max-md:gap-2 max-md:px-6 max-md:pt-[30px] max-md:pb-[22px]" id="home">
+            <div class="relative z-[1] pb-2.5">
+                <p class="mb-[22px] flex items-center gap-[9px] text-[11px] font-bold tracking-[0.3px] text-label uppercase"><span class="size-[7px] rounded-full bg-mint shadow-[0_0_0_4px_#e2f3e9]"></span> L'infrastructure qui vous accompagne</p>
+                <h1 class="text-[length:clamp(38px,4.4vw,56px)] max-md:text-[length:clamp(38px,10vw,52px)]">Votre informatique.<br><span class="text-accent">En toute sérénité.</span></h1>
+                <p class="mb-[29px] max-w-[420px] text-[15px] leading-[1.8] text-muted max-sm:text-[14px]">
                     Hébergement, équipements et accompagnement technique :
                     nous aidons votre entreprise à avancer avec une infrastructure fiable.
                 </p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#services">Découvrir nos services <span aria-hidden="true">→</span></a>
-                    <a class="text-link" href="#contact">Échangeons ensemble <span aria-hidden="true">↗</span></a>
+                <div class="flex items-center gap-[25px]">
+                    <a class="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-[7px] border-none bg-brand px-2.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark" href="#services">Découvrir nos services <span aria-hidden="true">→</span></a>
+                    <a class="text-[12px] font-bold text-[#34433d] hover:text-brand" href="#contact">Échangeons ensemble <span class="ml-1.5" aria-hidden="true">↗</span></a>
                 </div>
-                <div class="hero-note">
-                    <span class="note-icon" aria-hidden="true">✓</span>
+                <div class="mt-8 flex items-center gap-[9px] text-[11px] text-[#75817b]">
+                    <span class="grid size-[18px] place-items-center rounded-full bg-mist text-[11px] font-bold text-accent" aria-hidden="true">✓</span>
                     Un accompagnement humain, adapté à vos besoins
                 </div>
             </div>
 
-            <div class="hero-visual" aria-label="Illustration d'une infrastructure informatique">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="visual-glow"></div>
-                <div class="server-stack">
-                    <div class="server-unit">
-                        <span class="server-icon" aria-hidden="true">⌘</span>
-                        <span class="server-lines"><i></i><i></i></span>
-                        <span class="status-light"></span>
+            <div class="relative grid min-h-[300px] place-items-center overflow-hidden rounded-[18px] max-md:min-h-[220px]" aria-label="Illustration d'une infrastructure informatique">
+                <div class="absolute size-[300px] rounded-full border border-[rgba(105,158,121,0.17)]"></div>
+                <div class="absolute size-[390px] rounded-full border border-[rgba(105,158,121,0.17)]"></div>
+                <div class="absolute size-[230px] rounded-full bg-[rgba(157,206,166,0.28)] blur-[45px]"></div>
+                <div class="relative z-[1] grid w-[190px] gap-[9px] [transform:perspective(600px)_rotateY(-9deg)_rotateX(3deg)]">
+                    <div class="flex h-[77px] items-center gap-4 rounded-[10px] border border-[#cad8cd] bg-[linear-gradient(110deg,#fff,#f5f8f4)] px-[17px] shadow-[0_12px_24px_rgba(40,78,55,0.1)]">
+                        <span class="grid size-8 place-items-center rounded-lg bg-[#e9f4eb] text-[18px] text-leaf" aria-hidden="true">⌘</span>
+                        <span class="grid flex-1 gap-[7px] *:h-[5px] *:rounded-lg *:bg-field *:last:w-[66%]"><i></i><i></i></span>
+                        <span class="size-1.5 rounded-full bg-mint shadow-[0_0_8px_rgba(86,183,141,0.55)]"></span>
                     </div>
-                    <div class="server-unit">
-                        <span class="server-icon" aria-hidden="true">▤</span>
-                        <span class="server-lines"><i></i><i></i></span>
-                        <span class="status-light"></span>
+                    <div class="flex h-[77px] items-center gap-4 rounded-[10px] border border-[#cad8cd] bg-[linear-gradient(110deg,#fff,#f5f8f4)] px-[17px] shadow-[0_12px_24px_rgba(40,78,55,0.1)]">
+                        <span class="grid size-8 place-items-center rounded-lg bg-[#e9f4eb] text-[18px] text-leaf" aria-hidden="true">▤</span>
+                        <span class="grid flex-1 gap-[7px] *:h-[5px] *:rounded-lg *:bg-field *:last:w-[66%]"><i></i><i></i></span>
+                        <span class="size-1.5 rounded-full bg-mint shadow-[0_0_8px_rgba(86,183,141,0.55)]"></span>
                     </div>
-                    <div class="server-unit">
-                        <span class="server-icon" aria-hidden="true">◈</span>
-                        <span class="server-lines"><i></i><i></i></span>
-                        <span class="status-light"></span>
+                    <div class="flex h-[77px] items-center gap-4 rounded-[10px] border border-[#cad8cd] bg-[linear-gradient(110deg,#fff,#f5f8f4)] px-[17px] shadow-[0_12px_24px_rgba(40,78,55,0.1)]">
+                        <span class="grid size-8 place-items-center rounded-lg bg-[#e9f4eb] text-[18px] text-leaf" aria-hidden="true">◈</span>
+                        <span class="grid flex-1 gap-[7px] *:h-[5px] *:rounded-lg *:bg-field *:last:w-[66%]"><i></i><i></i></span>
+                        <span class="size-1.5 rounded-full bg-mint shadow-[0_0_8px_rgba(86,183,141,0.55)]"></span>
                     </div>
                 </div>
-                <div class="floating-card">
-                    <span class="floating-check" aria-hidden="true">✓</span>
-                    <span><strong>Tout est sous contrôle</strong><small>Une équipe à vos côtés</small></span>
+                <div class="absolute right-5 bottom-[35px] z-[1] flex items-center gap-[11px] rounded-[9px] border border-[#e3eae4] bg-[rgba(255,255,255,0.94)] px-[17px] py-[13px] shadow-[0_12px_30px_rgba(29,66,44,0.09)]">
+                    <span class="grid size-[27px] place-items-center rounded-full bg-mist text-[14px] text-leaf" aria-hidden="true">✓</span>
+                    <span><strong class="mb-[3px] block text-[10px]">Tout est sous contrôle</strong><small class="block text-[9px] text-[#77827c]">Une équipe à vos côtés</small></span>
                 </div>
-                <span class="visual-caption">LA TECHNOLOGIE, EN MIEUX.</span>
+                <span class="absolute top-[23px] left-6 text-[8px] font-bold tracking-[1.5px] text-[#7c9784]">LA TECHNOLOGIE, EN MIEUX.</span>
             </div>
         </section>
 
-        <section class="featured-offer section-shell" aria-labelledby="featured-offer-title">
-            <div class="featured-offer-copy">
-                <p class="eyebrow">À DÉCOUVRIR</p>
-                <h2 id="featured-offer-title">L'hébergement qui vous simplifie la vie.</h2>
-                <p>Des espaces et des équipements adaptés pour héberger vos serveurs en toute confiance.</p>
-                <a class="button button-primary" href="#services">Découvrir nos offres <span aria-hidden="true">→</span></a>
+        <section class="mx-auto mt-10 grid min-h-[286px] w-[min(1088px,calc(100%-112px))] grid-cols-[1fr_0.85fr] items-center gap-[25px] overflow-hidden rounded-[20px] border border-[#e2e9e3] bg-white px-12 py-[33px] shadow-[0_16px_45px_rgba(32,70,43,0.05)] max-2xl:w-[calc(100%-64px)] max-md:mt-6 max-md:w-[calc(100%-40px)] max-md:grid-cols-1 max-md:gap-5 max-md:px-6 max-md:py-7" aria-labelledby="featured-offer-title">
+            <div class="relative z-[1]">
+                <p class="mb-[13px] text-[10px] font-bold tracking-[1.65px] text-label">À DÉCOUVRIR</p>
+                <h2 class="mb-3 max-w-[470px] text-[length:clamp(27px,3vw,36px)]" id="featured-offer-title">L'hébergement qui vous simplifie la vie.</h2>
+                <p class="mb-5 max-w-[440px] text-[13px] leading-[1.7] text-muted">Des espaces et des équipements adaptés pour héberger vos serveurs en toute confiance.</p>
+                <a class="inline-flex min-h-[43px] items-center justify-center gap-3.5 rounded-[7px] border-none bg-brand px-2.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark" href="#services">Découvrir nos offres <span aria-hidden="true">→</span></a>
             </div>
-            <div class="featured-offer-art" aria-hidden="true">
-                <span class="offer-art-orbit offer-art-orbit-one"></span>
-                <span class="offer-art-orbit offer-art-orbit-two"></span>
-                <span class="offer-art-rack"><i></i><i></i><i></i></span>
-                <span class="offer-art-label">HÉBERGEMENT SÉCURISÉ</span>
+            <div class="relative grid min-h-[220px] place-items-center overflow-hidden rounded-[15px] bg-[radial-gradient(ellipse_at_center,rgba(192,224,198,0.8),transparent_54%),linear-gradient(140deg,#eff7ef,#e5f0e7)] max-md:min-h-[190px]" aria-hidden="true">
+                <span class="absolute size-[220px] rounded-full border border-[rgba(73,132,88,0.2)]"></span>
+                <span class="absolute size-[290px] rounded-full border border-[rgba(73,132,88,0.2)]"></span>
+                <span class="z-[1] grid w-[100px] gap-[7px] rounded-[10px] border border-[#c8d9ca] bg-[rgba(255,255,255,0.9)] p-2.5 shadow-[0_15px_30px_rgba(40,78,55,0.12)] [transform:perspective(400px)_rotateY(-12deg)] *:h-[34px] *:rounded-[5px] *:border *:border-[#dbe7dc] *:bg-[radial-gradient(circle_at_12px_50%,#56b78d_0_3px,transparent_4px),linear-gradient(90deg,#f3f8f3,#eaf2eb)]"><i></i><i></i><i></i></span>
+                <span class="absolute right-[17px] bottom-[15px] text-[8px] font-bold tracking-[1.3px] text-[#62836b]">HÉBERGEMENT SÉCURISÉ</span>
             </div>
         </section>
 
-        <section class="services section-shell" id="services">
-            <div class="section-heading">
+        <section class="mx-auto w-[min(1088px,calc(100%-112px))] pt-16 pb-[75px] max-2xl:w-[calc(100%-64px)] max-md:w-[calc(100%-40px)] max-md:pt-12" id="services">
+            <div class="mb-[37px] flex items-end justify-between gap-10 max-sm:mb-[25px] max-sm:block">
                 <div>
-                    <p class="eyebrow">CE QU'ON FAIT POUR VOUS</p>
+                    <p class="mb-[13px] text-[10px] font-bold tracking-[1.65px] text-label">CE QU'ON FAIT POUR VOUS</p>
                     <h2>La bonne solution,<br>au bon moment.</h2>
                 </div>
-                <p class="section-intro">
+                <p class="mb-[3px] max-w-[350px] text-[13px] leading-[1.8] text-quiet max-sm:mt-3.5">
                     Les bons outils et les bonnes personnes pour vous aider à gérer
                     votre infrastructure au quotidien.
                 </p>
             </div>
 
-            <div class="service-grid">
-                <article class="service-card">
-                    <span class="service-number">01</span>
-                    <span class="service-icon" aria-hidden="true">▦</span>
-                    <h3>Hébergement &amp; baies</h3>
-                    <p>Des espaces et des équipements adaptés pour héberger vos serveurs en toute confiance.</p>
-                    <a href="#contact" aria-label="En savoir plus sur l'hébergement et les baies">En savoir plus <span aria-hidden="true">→</span></a>
+            <div class="grid grid-cols-3 gap-[17px] max-sm:grid-cols-1 max-sm:gap-3">
+                <article class="relative min-h-[240px] rounded-[10px] border border-[#e5ebe6] bg-white px-[25px] pt-[26px] pb-[23px] transition hover:-translate-y-1 hover:border-[#c4ddcb] hover:shadow-[0_13px_32px_rgba(33,76,48,0.07)] max-sm:min-h-0">
+                    <span class="absolute top-7 right-6 text-[10px] font-bold text-[#aab7ae]">01</span>
+                    <span class="mb-6 grid size-[39px] place-items-center rounded-[10px] bg-[#edf5ef] text-[20px] text-leaf" aria-hidden="true">▦</span>
+                    <h3 class="mb-[9px] text-[15px] tracking-[-0.3px]">Hébergement &amp; baies</h3>
+                    <p class="mb-[18px] min-h-[46px] text-[11px] leading-[1.7] text-[#748079] max-sm:min-h-0">Des espaces et des équipements adaptés pour héberger vos serveurs en toute confiance.</p>
+                    <a class="text-[10px] font-bold text-[#344c40] hover:text-brand" href="#contact" aria-label="En savoir plus sur l'hébergement et les baies">En savoir plus <span class="ml-[5px]" aria-hidden="true">→</span></a>
                 </article>
-                <article class="service-card">
-                    <span class="service-number">02</span>
-                    <span class="service-icon" aria-hidden="true">⌁</span>
-                    <h3>Équipements &amp; unités</h3>
-                    <p>Des ressources adaptées à votre activité et une gestion claire de vos équipements.</p>
-                    <a href="#contact" aria-label="En savoir plus sur les équipements et unités">En savoir plus <span aria-hidden="true">→</span></a>
+                <article class="relative min-h-[240px] rounded-[10px] border border-[#e5ebe6] bg-white px-[25px] pt-[26px] pb-[23px] transition hover:-translate-y-1 hover:border-[#c4ddcb] hover:shadow-[0_13px_32px_rgba(33,76,48,0.07)] max-sm:min-h-0">
+                    <span class="absolute top-7 right-6 text-[10px] font-bold text-[#aab7ae]">02</span>
+                    <span class="mb-6 grid size-[39px] place-items-center rounded-[10px] bg-[#edf5ef] text-[20px] text-leaf" aria-hidden="true">⌁</span>
+                    <h3 class="mb-[9px] text-[15px] tracking-[-0.3px]">Équipements &amp; unités</h3>
+                    <p class="mb-[18px] min-h-[46px] text-[11px] leading-[1.7] text-[#748079] max-sm:min-h-0">Des ressources adaptées à votre activité et une gestion claire de vos équipements.</p>
+                    <a class="text-[10px] font-bold text-[#344c40] hover:text-brand" href="#contact" aria-label="En savoir plus sur les équipements et unités">En savoir plus <span class="ml-[5px]" aria-hidden="true">→</span></a>
                 </article>
-                <article class="service-card">
-                    <span class="service-number">03</span>
-                    <span class="service-icon" aria-hidden="true">↗</span>
-                    <h3>Interventions techniques</h3>
-                    <p>Une équipe technique pour vous accompagner dans l'installation et la maintenance.</p>
-                    <a href="#contact" aria-label="En savoir plus sur les interventions techniques">En savoir plus <span aria-hidden="true">→</span></a>
+                <article class="relative min-h-[240px] rounded-[10px] border border-[#e5ebe6] bg-white px-[25px] pt-[26px] pb-[23px] transition hover:-translate-y-1 hover:border-[#c4ddcb] hover:shadow-[0_13px_32px_rgba(33,76,48,0.07)] max-sm:min-h-0">
+                    <span class="absolute top-7 right-6 text-[10px] font-bold text-[#aab7ae]">03</span>
+                    <span class="mb-6 grid size-[39px] place-items-center rounded-[10px] bg-[#edf5ef] text-[20px] text-leaf" aria-hidden="true">↗</span>
+                    <h3 class="mb-[9px] text-[15px] tracking-[-0.3px]">Interventions techniques</h3>
+                    <p class="mb-[18px] min-h-[46px] text-[11px] leading-[1.7] text-[#748079] max-sm:min-h-0">Une équipe technique pour vous accompagner dans l'installation et la maintenance.</p>
+                    <a class="text-[10px] font-bold text-[#344c40] hover:text-brand" href="#contact" aria-label="En savoir plus sur les interventions techniques">En savoir plus <span class="ml-[5px]" aria-hidden="true">→</span></a>
                 </article>
             </div>
         </section>
 
-        <section class="commitment" id="engagements">
-            <div class="commitment-inner">
+        <section class="bg-[#123c30] px-[max(36px,calc((100%-1088px)/2))] py-[67px] text-white max-md:px-6 max-sm:py-[53px]" id="engagements">
+            <div class="mx-auto grid w-[min(1160px,100%)] grid-cols-[1fr_0.8fr_auto] items-center gap-11 max-xl:grid-cols-2 max-xl:gap-[27px] max-sm:grid-cols-1 max-sm:gap-[21px]">
                 <div>
-                    <p class="eyebrow eyebrow-light">LE PARTENAIRE QUI VOUS SIMPLIFIE LA VIE</p>
-                    <h2>La technologie doit<br>vous faire avancer.</h2>
+                    <p class="mb-[19px] text-[10px] font-bold tracking-[1.65px] text-[#91c3a3]">LE PARTENAIRE QUI VOUS SIMPLIFIE LA VIE</p>
+                    <h2 class="text-[length:clamp(29px,3vw,37px)]">La technologie doit<br>vous faire avancer.</h2>
                 </div>
-                <p>
+                <p class="m-0 max-w-[350px] text-[12px] leading-[1.9] text-[#c2d1c8] max-sm:max-w-[470px]">
                     Chez WorkTogether, nous croyons qu'une bonne infrastructure commence
                     par une bonne écoute. Parlons de vos besoins et construisons une
                     solution qui vous ressemble.
                 </p>
-                <a class="button button-light" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+                <a class="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-[7px] border-2 border-brand bg-white px-2.5 text-[11px] font-bold whitespace-nowrap text-brand transition hover:-translate-y-0.5 hover:bg-[#edf5ef] max-xl:justify-self-start" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
-        <section class="contact section-shell" id="contact">
-            <p class="eyebrow">VOTRE PROJET, VOS BESOINS</p>
-            <h2>Prêt à passer à la suite ?</h2>
-            <p>Découvrez les services WorkTogether et trouvez l'accompagnement adapté à votre infrastructure.</p>
-            <a class="button button-primary" href="#services">Découvrir nos services <span aria-hidden="true">↗</span></a>
+        <section class="mx-auto w-[min(1088px,calc(100%-112px))] py-[75px] text-center max-2xl:w-[calc(100%-64px)] max-md:w-[calc(100%-40px)]" id="contact">
+            <p class="mb-3 text-[10px] font-bold tracking-[1.65px] text-label">VOTRE PROJET, VOS BESOINS</p>
+            <h2 class="mb-3">Prêt à passer à la suite ?</h2>
+            <p class="mx-auto mb-[23px] max-w-[500px] text-[12px] leading-[1.8] text-quiet">Découvrez les services WorkTogether et trouvez l'accompagnement adapté à votre infrastructure.</p>
+            <a class="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-[7px] border-none bg-brand px-2.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark" href="#services">Découvrir nos services <span aria-hidden="true">↗</span></a>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <a class="brand brand-footer" href="{{ path('app_home') }}">
-            <span class="brand-mark" aria-hidden="true">W</span>
+    <footer class="mx-auto flex min-h-[76px] w-[min(1088px,calc(100%-112px))] items-center justify-between border-t border-line-soft text-[10px] text-[#7b8780] max-2xl:w-[calc(100%-64px)] max-md:w-[calc(100%-40px)] max-sm:min-h-[70px] max-sm:gap-2.5">
+        <a class="inline-flex items-center gap-2.5 text-[15px] font-extrabold tracking-[-0.8px] text-ink max-sm:text-[16px]" href="{{ path('app_home') }}">
+            <span class="grid size-[27px] place-items-center rounded-lg bg-brand text-[15px] font-extrabold text-white" aria-hidden="true">W</span>
             <span>WorkTogether</span>
         </a>
-        <p>La technologie, en mieux.</p>
+        <p class="m-0 max-sm:hidden">La technologie, en mieux.</p>
         <span>© {{ "now"|date("Y") }} WorkTogether</span>
     </footer>
         </div>

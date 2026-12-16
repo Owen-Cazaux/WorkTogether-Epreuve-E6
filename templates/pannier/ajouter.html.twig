@@ -3,69 +3,69 @@
 {% block title %}Ajouter  au panier — WorkTogether{% endblock %}
 
 {% block body %}
-    <header class="site-header">
-        <nav class="navigation" aria-label="Navigation principale">
-            <a class="brand" href="" aria-label="WorkTogether, accueil">
-                <span class="brand-mark" aria-hidden="true">W</span>
+    <header class="relative z-[2] bg-paper">
+        <nav class="mx-auto flex h-[86px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-b border-line-soft max-sm:h-[70px] max-sm:w-[min(100%-40px,500px)]" aria-label="Navigation principale">
+            <a class="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.8px] max-sm:text-[16px]" href="" aria-label="WorkTogether, accueil">
+                <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
                 <span>WorkTogether</span>
             </a>
-            <div class="nav-links">
-                <a class="inventory-tab" href="{{ path('app_nos_offres') }}">Nos offres</a>
-                <a class="inventory-tab" href="{{ path('app_pannier') }}">Mon panier</a>
+            <div class="flex items-center gap-9 text-[13px] font-semibold text-nav max-sm:gap-[7px]">
+                <a class="rounded-[7px] border border-transparent px-[13px] py-2.5 hover:text-brand max-sm:hidden" href="{{ path('app_nos_offres') }}">Nos offres</a>
+                <a class="rounded-[7px] border border-transparent px-[13px] py-2.5 hover:text-brand max-sm:hidden" href="{{ path('app_pannier') }}">Mon panier</a>
             </div>
         </nav>
     </header>
 
-    <main class="cart-add-page section-shell">
-        <a class="cart-add-back" href="{{ path('app_nos_offres') }}">← Retour aux offres</a>
+    <main class="mx-auto min-h-[calc(100vh-86px)] w-[min(1160px,calc(100%-64px))] pt-12 pb-20 max-sm:w-[min(100%-40px,500px)]">
+        <a class="text-[13px] font-semibold text-nav hover:text-brand" href="{{ path('app_nos_offres') }}">← Retour aux offres</a>
 
-        <section class="cart-add-intro" aria-labelledby="cart-add-title">
-            <p class="eyebrow">VOTRE SÉLECTION</p>
-            <h1 id="cart-add-title">Vérifiez votre offre</h1>
-            <p>Consultez les détails et choisissez la quantité avant de l’ajouter au panier.</p>
+        <section class="mt-[35px] mb-[30px]" aria-labelledby="cart-add-title">
+            <p class="mb-2.5 text-[10px] font-bold tracking-[1.65px] text-label">VOTRE SÉLECTION</p>
+            <h1 class="mb-[9px] text-[length:clamp(32px,4vw,44px)] tracking-[-1.8px]" id="cart-add-title">Vérifiez votre offre</h1>
+            <p class="text-[14px] leading-[1.7] text-[#68766e]">Consultez les détails et choisissez la quantité avant de l’ajouter au panier.</p>
         </section>
 
-        <div class="cart-add-layout">
-            <section class="cart-add-details" aria-labelledby="selected-offer-title">
-                <div class="cart-add-card-heading">
-                    <span class="cart-add-label">OFFRE SÉLECTIONNÉE</span>
-                    <span class="offer-unit-count"> unités</span>
+        <div class="grid grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)] items-start gap-6 max-sm:grid-cols-1">
+            <section class="rounded-xl border border-line bg-white p-[22px] shadow-[0_12px_32px_rgba(32,70,43,0.05)]" aria-labelledby="selected-offer-title">
+                <div class="mb-5 flex items-center justify-between gap-4">
+                    <span class="text-[10px] font-bold tracking-[1px] text-label">OFFRE SÉLECTIONNÉE</span>
+                    <span class="mt-0.5 rounded-[7px] px-3 py-2.5 text-[14px] font-semibold whitespace-nowrap"> unités</span>
                 </div>
-                <h2 id="selected-offer-title"></h2>
-                <p class="cart-add-description">
+                <h2 class="mb-2.5 text-[25px] tracking-[-0.8px]" id="selected-offer-title"></h2>
+                <p class="mb-[26px] text-[14px] leading-[1.7] text-[#68766e]">
                     Une offre adaptée à votre infrastructure, comprenant jusqu’à  unités.
                 </p>
 
-                <div class="cart-add-prices">
-                    <div class="cart-add-price-row">
+                <div class="border-t border-line-soft pt-2">
+                    <div class="flex items-baseline justify-between gap-3 py-3.5 text-[13px] text-nav">
                         <span>Tarif mensuel par offre</span>
-                        <strong> <small>/ mois</small></strong>
+                        <strong class="text-[18px] whitespace-nowrap text-ink"> <small class="text-[12px] font-normal text-[#68766e]">/ mois</small></strong>
                     </div>
-                    <div class="cart-add-price-row">
+                    <div class="flex items-baseline justify-between gap-3 border-t border-[#eef2ee] py-3.5 text-[13px] text-nav">
                         <span>Engagement annuel</span>
-                        <strong> € <small>/ an</small></strong>
+                        <strong class="text-[18px] whitespace-nowrap text-ink"> € <small class="text-[12px] font-normal text-[#68766e]">/ an</small></strong>
                     </div>
-                    <p class="cart-add-discount">
+                    <p class="m-0 text-[12px] font-semibold text-leaf">
                         Économisez 12    % avec l’engagement annuel.
                     </p>
                 </div>
             </section>
 
-            <section class="cart-add-quantity" aria-labelledby="quantity-title">
-                <p class="eyebrow">AVANT DE CONTINUER</p>
-                <h2 id="quantity-title">Personnalisez votre abonnement</h2>
-                <div class="cart-add-fields">
-                    <div class="cart-add-field cart-add-field-quantity">
-                        <label for="offer-quantity">Quantité</label>
-                        <input id="offer-quantity" name="quantite" type="number" min="1" step="1" value="1">
+            <section class="rounded-xl border border-line bg-white p-[22px] shadow-[0_12px_32px_rgba(32,70,43,0.05)]" aria-labelledby="quantity-title">
+                <p class="mb-[7px] text-[10px] font-bold tracking-[1.65px] text-label">AVANT DE CONTINUER</p>
+                <h2 class="mb-4 text-[19px] tracking-[-0.8px]" id="quantity-title">Personnalisez votre abonnement</h2>
+                <div class="mb-3.5 grid grid-cols-[minmax(88px,0.7fr)_minmax(0,1.3fr)] gap-3">
+                    <div>
+                        <label class="mb-2 block text-[13px] font-semibold text-text-soft" for="offer-quantity">Quantité</label>
+                        <input class="min-h-10 w-full max-w-[100px] rounded-[7px] border border-field px-[9px] py-2 text-text" id="offer-quantity" name="quantite" type="number" min="1" step="1" value="1">
                     </div>
-                    <div class="cart-add-field">
-                        <label for="subscription-start">Date de début</label>
-                        <input id="subscription-start" name="date_debut" type="date" min="{{ 'now'|date('Y-m-d') }}">
+                    <div>
+                        <label class="mb-2 block text-[13px] font-semibold text-text-soft" for="subscription-start">Date de début</label>
+                        <input class="min-h-10 w-full rounded-[7px] border border-field px-[9px] py-2 text-text" id="subscription-start" name="date_debut" type="date" min="{{ 'now'|date('Y-m-d') }}">
                     </div>
                 </div>
-                <button class="cart-add-confirm" type="button" disabled>Ajouter au panier</button>
-                <p class="cart-add-note">L’ajout au panier sera disponible prochainement.</p>
+                <button class="min-h-[42px] w-full cursor-not-allowed rounded-lg border-0 bg-leaf text-[13px] font-bold text-white opacity-60" type="button" disabled>Ajouter au panier</button>
+                <p class="mt-3 mb-0 text-center text-[11px] leading-[1.6] text-subtle">L’ajout au panier sera disponible prochainement.</p>
             </section>
         </div>
     </main>

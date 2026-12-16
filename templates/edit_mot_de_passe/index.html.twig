@@ -3,30 +3,30 @@
 {% block title %}Hello EditMotDePasseController!{% endblock %}
 
 {% block body %}
-    <header class="site-header">
-        <nav class="navigation" aria-label="Navigation principale">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
-                <span class="brand-mark" aria-hidden="true">W</span>
+    <header class="relative z-[2] bg-paper">
+        <nav class="mx-auto flex h-[86px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-b border-line-soft max-sm:h-[70px] max-sm:w-[min(100%-40px,500px)]" aria-label="Navigation principale">
+            <a class="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.8px] max-sm:text-[16px]" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
+                <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
                 <span>WorkTogether</span>
             </a>
-            <div class="nav-links">
-                <a href="{{ path('app_nos_offres') }}">Nos offres</a>
-                <a href="{{ path('app_unites') }}">Mes unités</a>
-                <a class="nav-login" href="{{ logout_path() }}">Déconnexion</a>
+            <div class="flex items-center gap-9 text-[13px] font-semibold text-nav max-sm:gap-[7px]">
+                <a class="hover:text-brand max-sm:hidden" href="{{ path('app_nos_offres') }}">Nos offres</a>
+                <a class="hover:text-brand max-sm:hidden" href="{{ path('app_unites') }}">Mes unités</a>
+                <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-sm:px-[7px] max-sm:py-2 max-sm:text-[10px]" href="{{ logout_path() }}">Déconnexion</a>
             </div>
         </nav>
     </header>
-    <section class=" profile-card profile-edit-card">
-        <div class="profile-card-heading">
-            <span class="profile-avatar" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
+    <section class="w-full max-w-[900px] justify-self-end max-h-[calc(100vh-150px)] overflow-y-auto overscroll-y-contain rounded-xl border border-line bg-white p-[30px] shadow-[0_12px_35px_rgba(32,70,43,0.05)] max-lg:max-w-none max-lg:justify-self-stretch max-sm:px-5 max-sm:py-[23px]">
+        <div class="mb-6 flex items-center gap-4 border-b border-divider pb-6">
+            <span class="grid size-[54px] flex-[0_0_auto] place-items-center rounded-full bg-mist text-[21px] font-bold text-brand" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
             <div>
-                <h2 id="profile-edit-title">Modifier mon mot de passe</h2>
+                <h2 class="text-[22px] tracking-[-0.7px]" id="profile-edit-title">Modifier mon mot de passe</h2>
             </div>
         </div>
-        {{ form_start(form, {attr: {'data-turbo': 'false', class: 'login-form register-form profile-edit-form'}}) }}
-        {{ form_row(form.motDePasseActuel, {row_attr: {class: 'register-field'}}) }}
+        {{ form_start(form, {attr: {'data-turbo': 'false', class: 'grid grid-cols-2 gap-x-3 gap-y-2 [&_label]:text-[12px] [&_label]:font-semibold [&_label]:text-text-soft [&_input]:h-4 [&_input]:min-h-4 [&_input]:w-full [&_input]:rounded-[5px] [&_input]:border [&_input]:border-field [&_input]:bg-paper [&_input]:px-1.5 [&_input]:py-px [&_input]:text-[10px] [&_input]:leading-none [&_input]:text-text [&_input]:transition [&_input:focus-visible]:border-brand [&_input:focus-visible]:shadow-[0_0_0_3px_rgba(18,107,82,0.14)] [&_input:focus-visible]:outline-none [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_ul]:text-[10px] [&_ul]:text-[#a52c24] [&_button]:mt-[5px] [&_button]:min-h-[46px] [&_button]:w-full [&_button]:cursor-pointer [&_button]:rounded-[6px] [&_button]:border-0 [&_button]:bg-leaf [&_button]:text-[13px] [&_button]:font-bold [&_button]:text-white [&_button:hover]:bg-leaf-dark'}}) }}
+        {{ form_row(form.motDePasseActuel, {row_attr: {class: 'grid min-w-0 content-start gap-0.5 max-sm:col-[1]'}}) }}
         {{ form_row(form.nouveauMotDePasse) }}
-        {{ form_row(form.submit, {row_attr: {class: 'register-submit'}}) }}
+        {{ form_row(form.submit, {row_attr: {class: 'col-span-full w-[200px]'}}) }}
         {{ form_end(form) }}
     </section>
 {% endblock %}

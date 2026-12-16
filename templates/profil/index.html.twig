@@ -3,42 +3,48 @@
 {% block title %}Mon profil — WorkTogether{% endblock %}
 
 {% block body %}
-    <header class="site-header">
-        <nav class="navigation" aria-label="Navigation principale">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
-                <span class="brand-mark" aria-hidden="true">W</span>
+    <header class="relative z-[2] bg-paper">
+        <nav class="mx-auto flex h-[86px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-b border-line-soft max-sm:h-[70px] max-sm:w-[min(100%-40px,500px)]" aria-label="Navigation principale">
+            <a class="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.8px] max-sm:text-[16px]" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
+                <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
                 <span>WorkTogether</span>
             </a>
-            <div class="nav-links">
-                <a href="{{ path('app_nos_offres') }}">Nos offres</a>
-                <a href="{{ path('app_unites') }}">Mes unités</a>
-                <a class="nav-login" href="{{ logout_path() }}">Déconnexion</a>
+            <div class="flex items-center gap-9 text-[13px] font-semibold text-nav max-sm:gap-[7px]">
+                <a class="hover:text-brand max-sm:hidden" href="{{ path('app_nos_offres') }}">Nos offres</a>
+                <a class="hover:text-brand max-sm:hidden" href="{{ path('app_unites') }}">Mes unités</a>
+                <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-sm:px-[7px] max-sm:py-2 max-sm:text-[10px]" href="{{ logout_path() }}">Déconnexion</a>
             </div>
         </nav>
     </header>
 
+    {# Classes partagées par les deux cartes et par le formulaire de modification #}
+    {% set profile_card_class = 'w-full max-w-[900px] justify-self-end max-h-[calc(100vh-150px)] overflow-y-auto overscroll-y-contain rounded-xl border border-line bg-white p-[30px] shadow-[0_12px_35px_rgba(32,70,43,0.05)] max-lg:max-w-none max-lg:justify-self-stretch max-sm:px-5 max-sm:py-[23px]' %}
+    {% set profile_form_class = 'grid grid-cols-2 gap-x-3 gap-y-2 [&_label]:text-[12px] [&_label]:font-semibold [&_label]:text-text-soft [&_input]:h-4 [&_input]:min-h-4 [&_input]:w-full [&_input]:rounded-[5px] [&_input]:border [&_input]:border-field [&_input]:bg-paper [&_input]:px-1.5 [&_input]:py-px [&_input]:text-[10px] [&_input]:leading-none [&_input]:text-text [&_input]:transition [&_input:focus-visible]:border-brand [&_input:focus-visible]:shadow-[0_0_0_3px_rgba(18,107,82,0.14)] [&_input:focus-visible]:outline-none [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_ul]:text-[10px] [&_ul]:text-[#a52c24] [&_button]:mt-[5px] [&_button]:min-h-[46px] [&_button]:w-full [&_button]:cursor-pointer [&_button]:rounded-[6px] [&_button]:border-0 [&_button]:bg-leaf [&_button]:text-[13px] [&_button]:font-bold [&_button]:text-white [&_button:hover]:bg-leaf-dark' %}
+    {% set field_class = 'grid min-w-0 content-start gap-0.5 max-sm:col-[1]' %}
+    {% set wide_field_class = 'grid min-w-0 content-start gap-0.5 col-span-full' %}
+    {% set submit_class = 'col-span-full w-[200px]' %}
 
-    <main  class="profile-page section-shell">
-        <div class="profile-intro">
-            <p class="eyebrow">VOTRE ESPACE WORKTOGETHER</p>
-            <h1>Mon profil</h1>
-            <p class="inventory-intro">Consultez les informations associées à votre compte.</p>
+    <main class="mx-auto grid min-h-[calc(100vh-162px)] w-[min(1160px,calc(100%-64px))] grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] items-start gap-x-7 pt-8 pb-20 max-lg:grid-cols-1 max-lg:gap-y-7 max-sm:w-[min(100%-40px,500px)]">
+        <div class="pt-[38px] text-center max-lg:pt-0">
+            <p class="mb-[19px] text-[10px] font-bold tracking-[1.65px] text-label">VOTRE ESPACE WORKTOGETHER</p>
+            <h1 class="mb-3 text-[length:clamp(30px,3vw,38px)]">Mon profil</h1>
+            <p class="mx-auto mb-[30px] max-w-[360px] leading-[1.7] text-muted">Consultez les informations associées à votre compte.</p>
         </div>
 
-        <section class="profile-card" aria-labelledby="profile-card-title">
-            <div class="profile-card-heading">
-                <span class="profile-avatar" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
+        <section class="{{ profile_card_class }}" data-profile-card aria-labelledby="profile-card-title">
+            <div class="flex items-center gap-4 border-b border-divider pb-6">
+                <span class="grid size-[54px] flex-[0_0_auto] place-items-center rounded-full bg-mist text-[21px] font-bold text-brand" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
                 <div>
-                    <p class="inventory-card-label">INFORMATIONS PERSONNELLES</p>
-                            <h2 id="profile-card-title">{{ utilisateur.prenom}} {{ utilisateur.nom }}</h2>
+                    <p class="mb-1.5 text-[10px] font-bold tracking-[1.4px] text-label">INFORMATIONS PERSONNELLES</p>
+                            <h2 class="text-[22px] tracking-[-0.7px]" id="profile-card-title">{{ utilisateur.prenom}} {{ utilisateur.nom }}</h2>
                 </div>
-                <div class="button-assembly">
-                    <div class="profile-card-actions">
-                        <button id="edit-button" class="button button-primary" type="button">Modifier mon profil</button>
+                <div class="flex flex-row gap-7">
+                    <div class="mt-6 flex items-center gap-3.5 max-sm:flex-col max-sm:items-start">
+                        <button id="edit-button" class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-3.5 rounded-[7px] border-none bg-brand px-2.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark" type="button">Modifier mon profil</button>
                     </div>
-                    <div class="profile-card-actions">
+                    <div class="mt-6 flex items-center gap-3.5 max-sm:flex-col max-sm:items-start">
                         <a href=" {{ path('app_edit_mot_de_passe') }}">
-                            <button id="edit-mdp-button" class="button button-primary" type="button">
+                            <button id="edit-mdp-button" class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-3.5 rounded-[7px] border-none bg-brand px-2.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark" type="button">
                                 Modifier mon mot de passe
                             </button>
                         </a>
@@ -47,46 +53,46 @@
             </div>
 
 
-            <dl class="profile-details">
-                <div class="profile-detail">
+            <dl class="m-0 grid grid-cols-2 gap-x-5 gap-y-0 max-sm:grid-cols-1 *:min-w-0 *:border-b *:border-divider *:py-2 [&_dd]:m-0 [&_dd]:block [&_dd]:max-w-full [&_dd]:overflow-x-auto [&_dd]:text-[13px] [&_dd]:font-semibold [&_dd]:whitespace-nowrap [&_dd]:text-text [&_dd]:[scrollbar-width:thin] [&_dt]:mb-[7px] [&_dt]:text-[10px] [&_dt]:whitespace-nowrap [&_dt]:text-subtle">
+                <div>
                     <dt>Prénom</dt>
                         <dd>{{ utilisateur.prenom }}</dd>
                 </div>
-                <div class="profile-detail">
+                <div>
                     <dt>Nom</dt>
                             <dd>{{ utilisateur.nom }}</dd>
                 </div>
-                <div class="profile-detail">
+                <div>
                     <dt>Adresse e-mail</dt>
                             <dd>{{ utilisateur.email }}</dd>
                 </div>
                 {% if utilisateur.roles == ["ROLE_CLIENT", "ROLE_USER"] %}
-                    <div class="profile-detail">
+                    <div>
                         <dt>Numéro de téléphone</dt>
                                 <dd>{{ utilisateur.telephone }}</dd>
                     </div>
-                    <div class="profile-detail">
+                    <div>
                         <dt>Mot de passe</dt>
                         <dd aria-label="Mot de passe masqué">********</dd>
                     </div>
-                    <div class="profile-detail">
+                    <div>
                         <dt>Adresse</dt>
                             <dd>{{ utilisateur.adresse }}</dd>
                     </div>
-                    <div class="profile-detail">
+                    <div>
                         <dt>Code postal</dt>
                             <dd>{{ utilisateur.codePostal }}</dd>
                     </div>
-                    <div class="profile-detail">
+                    <div>
                         <dt>Ville</dt>
                             <dd>{{ utilisateur.ville }}</dd>
                     </div>
-                    <div class="profile-detail">
+                    <div>
                         <dt>Pays</dt>
                             <dd>{{ utilisateur.pays }}</dd>
                     </div>
                 {% endif %}
-                <div class="profile-detail">
+                <div>
                     <dt>Membre depuis</dt>
                     <dd>{{ utilisateur.dateCreation|date('d/m/Y') }}</dd>
                 </div>
@@ -95,35 +101,35 @@
 
         </section>
 
-        <section class="profile-card profile-edit-card hidden-profile" aria-labelledby="profile-edit-title">
-            <div class="profile-card-heading">
-                <span class="profile-avatar" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
+        <section class="hidden {{ profile_card_class }}" data-profile-card aria-labelledby="profile-edit-title">
+            <div class="mb-6 flex items-center gap-4 border-b border-divider pb-6">
+                <span class="grid size-[54px] flex-[0_0_auto] place-items-center rounded-full bg-mist text-[21px] font-bold text-brand" aria-hidden="true">{{ utilisateur.prenom|first }}{{ utilisateur.nom|first }}</span>
                 <div>
-                    <p class="inventory-card-label">INFORMATIONS PERSONNELLES</p>
-                    <h2 id="profile-edit-title">Modifier mon profil</h2>
+                    <p class="mb-1.5 text-[10px] font-bold tracking-[1.4px] text-label">INFORMATIONS PERSONNELLES</p>
+                    <h2 class="text-[22px] tracking-[-0.7px]" id="profile-edit-title">Modifier mon profil</h2>
                 </div>
             </div>
             {% if utilisateur.roles == ['ROLE_CLIENT', 'ROLE_USER'] %}
-                {{ form_start(form, {attr: {class: 'login-form register-form profile-edit-form'}}) }}
-                {{ form_row(form.prenom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.nom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.email, {row_attr: {class: 'register-field register-field-wide'}}) }}
-                {{ form_row(form.telephone, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.adresse, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.codePostal, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.ville, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.pays, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.raisonSociale, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.submit, {row_attr: {class: 'register-submit'}}) }}
+                {{ form_start(form, {attr: {class: profile_form_class}}) }}
+                {{ form_row(form.prenom, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.nom, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.email, {row_attr: {class: wide_field_class}}) }}
+                {{ form_row(form.telephone, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.adresse, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.codePostal, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.ville, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.pays, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.raisonSociale, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.submit, {row_attr: {class: submit_class}}) }}
                 {{ form_end(form) }}
             {% endif %}
 
             {% if utilisateur.roles == ['ROLE_COMPTABLE', 'ROLE_USER'] %}
-                {{ form_start(form, {attr: {class: 'login-form register-form profile-edit-form'}}) }}
-                {{ form_row(form.prenom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.nom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.email, {row_attr: {class: 'register-field register-field-wide'}}) }}
-                {{ form_row(form.submit, {row_attr: {class: 'register-submit'}}) }}
+                {{ form_start(form, {attr: {class: profile_form_class}}) }}
+                {{ form_row(form.prenom, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.nom, {row_attr: {class: field_class}}) }}
+                {{ form_row(form.email, {row_attr: {class: wide_field_class}}) }}
+                {{ form_row(form.submit, {row_attr: {class: submit_class}}) }}
                 {{ form_end(form) }}
             {% endif %}
         </section>

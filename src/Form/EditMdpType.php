@@ -31,11 +31,11 @@ class EditMdpType extends AbstractType
                 'label' => 'Mot de passe',
                 'first_options' => [
                     'label' => 'Nouveau mot de passe',
-                    'row_attr' => ['class' => 'register-field'],
+                    'row_attr' => ['class' => 'grid min-w-0 content-start gap-0.5 max-sm:col-[1]'],
                 ],
                 'second_options' => [
                     'label' => 'Confirmer le mot de passe',
-                    'row_attr' => ['class' => 'register-field'],
+                    'row_attr' => ['class' => 'grid min-w-0 content-start gap-0.5 max-sm:col-[1]'],
                 ],
                 'invalid_message' => 'Les mots de passe ne correspondent pas.',
                 'constraints' => [

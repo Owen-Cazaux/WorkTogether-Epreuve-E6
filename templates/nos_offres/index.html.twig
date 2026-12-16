@@ -3,68 +3,99 @@
 {% block title %}Nos offres — WorkTogether{% endblock %}
 
 {% block body %}
-    <header class="site-header">
-        <nav class="navigation" aria-label="Navigation principale">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
-                <span class="brand-mark" aria-hidden="true">W</span>
+    <header class="relative z-[2] bg-paper">
+        <nav class="mx-auto flex h-[86px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-b border-line-soft max-sm:h-[70px] max-sm:w-[min(100%-40px,500px)]" aria-label="Navigation principale">
+            <a class="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.8px] max-sm:text-[16px]" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
+                <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
                 <span>WorkTogether</span>
             </a>
-            <div class="nav-links">
-                <a class="inventory-tab inventory-tab-active" href="{{ path('app_nos_offres') }}" aria-current="page">Nos offres</a>
+            <div class="flex items-center gap-9 text-[13px] font-semibold text-nav max-sm:gap-[7px]">
+                <a class="rounded-[7px] border border-field-alt bg-white px-[13px] py-2.5 text-brand max-sm:hidden" href="{{ path('app_nos_offres') }}" aria-current="page">Nos offres</a>
                 {% if app.user %}
-                    <a class="inventory-tab" href="{{ path('app_unites') }}">Mes unités</a>
-                    <a href="{{ path('app_profil') }}">Mon profil</a>
-                    <a class="nav-login" href="{{ logout_path() }}">Déconnexion</a>
+                    <a class="rounded-[7px] border border-transparent px-[13px] py-2.5 hover:text-brand max-sm:hidden" href="{{ path('app_unites') }}">Mes unités</a>
+                    <a class="hover:text-brand max-sm:hidden" href="{{ path('app_profil') }}">Mon profil</a>
+                    <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-sm:px-[7px] max-sm:py-2 max-sm:text-[10px]" href="{{ logout_path() }}">Déconnexion</a>
                 {% else %}
-                    <a class="nav-login" href="{{ path('app_connexion') }}">Connexion</a>
-                    <a class="nav-register" href="{{ path('app_inscription') }}">Inscription</a>
+                    <a class="rounded-[7px] border border-field-alt px-[13px] py-2.5 text-ink max-sm:px-[7px] max-sm:py-2 max-sm:text-[10px]" href="{{ path('app_connexion') }}">Connexion</a>
+                    <a class="rounded-[7px] border border-brand bg-brand px-[13px] py-2.5 text-white hover:bg-brand-dark max-sm:px-[7px] max-sm:py-2 max-sm:text-[10px]" href="{{ path('app_inscription') }}">Inscription</a>
                 {% endif %}
             </div>
         </nav>
     </header>
 
-    <main class="offers-page section-shell">
-        <section class="offers-intro" aria-labelledby="offers-title">
-            <p class="eyebrow">NOS SOLUTIONS</p>
-            <h1 id="offers-title">Nos offres</h1>
-            <p class="offers-lead">
+    <main class="mx-auto min-h-[calc(100vh-86px)] w-[min(1160px,calc(100%-64px))] pt-[74px] pb-20 max-md:pt-[52px] max-sm:w-[min(100%-40px,500px)]">
+        <section class="mx-auto mb-12 max-w-[650px] text-center" aria-labelledby="offers-title">
+            <p class="mb-3.5 text-[10px] font-bold tracking-[1.65px] text-label">NOS SOLUTIONS</p>
+            <h1 class="mb-4 text-[length:clamp(38px,5vw,58px)] tracking-[-2.6px]" id="offers-title">Nos offres</h1>
+            <p class="mx-auto max-w-[570px] text-[15px] leading-[1.8] text-muted">
                 Choisissez la capacité adaptée à votre infrastructure. Chaque offre comprend
                 un tarif mensuel avantageux, avec une remise supplémentaire sur l'engagement annuel.
             </p>
         </section>
 
-        <section class="offers-grid" aria-label="Les quatre offres WorkTogether">
+        {# Couleurs de chaque palier d'offre, selon le prix mensuel #}
+        {% set tier_styles = {
+            base: {
+                title: 'after:bg-[#d9468b]',
+                discount: 'bg-[#fce7f3] text-[#831843]',
+                cta: 'border-[#d9468b] text-[#831843] hover:bg-[#fce7f3]',
+            },
+            startup: {
+                title: 'after:bg-[#c026d3]',
+                discount: 'bg-[#f5d0fe] text-[#701a75]',
+                cta: 'border-[#c026d3] text-[#701a75] hover:bg-[#f5d0fe]',
+            },
+            pme: {
+                title: 'after:bg-[#9333ea]',
+                discount: 'bg-[#e9d5ff] text-[#581c87]',
+                cta: 'border-[#9333ea] text-[#581c87] hover:bg-[#e9d5ff]',
+            },
+            enterprise: {
+                title: 'after:bg-[#6d28d9]',
+                discount: 'bg-[#c4b5fd] text-[#4c1d95]',
+                cta: 'border-[#6d28d9] text-[#4c1d95] hover:bg-[#c4b5fd]',
+            },
+        } %}
+
+        <section class="grid grid-cols-4 items-stretch gap-3.5 max-md:grid-cols-2 max-xs:grid-cols-1" aria-label="Les quatre offres WorkTogether">
             {% for offre in nos_offres %}
+                {% if offre.prixMensuel <= 100 %}
+                    {% set tier = tier_styles.base %}
+                {% elseif offre.prixMensuel <= 900 %}
+                    {% set tier = tier_styles.startup %}
+                {% elseif offre.prixMensuel <= 1680 %}
+                    {% set tier = tier_styles.pme %}
+                {% else %}
+                    {% set tier = tier_styles.enterprise %}
+                {% endif %}
 
-
-
-                <article class="offer-card offer-card-base">
-                    <div class="offer-card-heading">
+                <article class="flex min-h-[330px] flex-col rounded-xl border border-line bg-white px-[21px] pt-6 pb-5 shadow-card transition hover:-translate-y-1 hover:border-[#c4ddcb] hover:shadow-[0_16px_38px_rgba(32,70,43,0.09)] max-md:min-h-[315px] max-xs:min-h-[300px]">
+                    <div class="flex min-h-[78px] w-full items-start justify-between gap-2">
                         <div>
-                            <p class="offer-card-label">OFFRE {{ loop.index }}</p>
-                            <h2 class="offer-title{% if offre.prixMensuel <= 100 %} offer-title-base{% elseif offre.prixMensuel <= 900 %} offer-title-startup{% elseif offre.prixMensuel <= 1680 %} offer-title-pme{% else %} offer-title-enterprise{% endif %}">
+                            <p class="mb-2 text-[10px] font-bold tracking-[1px] text-label">OFFRE {{ loop.index }}</p>
+                            <h2 class="m-0 inline-block text-[20px] tracking-[-0.6px] after:mt-1 after:block after:h-[2px] after:w-[96%] after:rounded-full after:content-[''] {{ tier.title }}">
                                 {{ offre.nom }}
                             </h2>
                         </div>
-                        <span class="offer-unit-count offer-discount{% if offre.prixMensuel <= 100 %} offer-discount-base{% elseif offre.prixMensuel <= 900 %} offer-discount-startup{% elseif offre.prixMensuel <= 1680 %} offer-discount-pme{% else %} offer-discount-enterprise{% endif %}">
+                        <span class="mt-0.5 rounded-full px-1.5 py-[3px] text-[9px] font-bold whitespace-nowrap {{ tier.discount }}">
                             {{ offre.nombreUnites }} Unités
                         </span>
                     </div>
-                    <div class="offer-price">
-                        <span class="offer-price-label">Tarif mensuel</span>
-                        <p><strong>{{ offre.prixMensuel}} €</strong><span> / mois</span></p>
+                    <div class="w-full border-t border-divider pt-[15px] pb-[13px]">
+                        <span class="inline-flex flex-wrap items-center gap-1.5 text-[10px] text-quiet">Tarif mensuel</span>
+                        <p class="mt-1.5 mb-0 flex items-baseline gap-1 text-[11px] text-quiet"><strong class="text-[25px] font-bold tracking-[-0.8px] text-ink">{{ offre.prixMensuel}} €</strong><span> / mois</span></p>
                     </div>
-                    <div class="offer-price offer-price-annual">
-                        <span class="offer-price-label">
+                    <div class="w-full border-t border-divider pt-3 pb-[13px]">
+                        <span class="inline-flex flex-wrap items-center gap-1.5 text-[10px] text-quiet">
                             Engagement annuel
-                            <span class="offer-discount{% if offre.prixMensuel <= 100 %} offer-discount-base{% elseif offre.prixMensuel <= 900 %} offer-discount-startup{% elseif offre.prixMensuel <= 1680 %} offer-discount-pme{% else %} offer-discount-enterprise{% endif %}">
+                            <span class="rounded-full px-1.5 py-[3px] text-[9px] font-bold {{ tier.discount }}">
                                 −{{ offre.remiseAnnuellePourcentage}} %
                             </span>
                         </span>
-                        <p><strong>{{ (offre.prixMensuel * 12) * (1 - offre.remiseAnnuellePourcentage/100) }}  €</strong><span> / an</span></p>
+                        <p class="mt-1.5 mb-0 flex items-baseline gap-1 text-[11px] text-quiet"><strong class="text-[21px] font-bold tracking-[-0.8px] text-ink">{{ (offre.prixMensuel * 12) * (1 - offre.remiseAnnuellePourcentage/100) }}  €</strong><span> / an</span></p>
                     </div>
-                    <a class="offer-cta{% if offre.prixMensuel <= 100 %} offer-cta-base{% elseif offre.prixMensuel <= 900 %} offer-cta-startup{% elseif offre.prixMensuel <= 1680 %} offer-cta-pme{% else %} offer-cta-enterprise{% endif %}" href="{{ path('app_ajouter_pannier', {id: offre.id}) }}">
-                        <svg class="offer-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="mt-auto inline-flex w-auto items-center justify-center gap-2 self-center rounded-lg border bg-white px-3.5 py-[9px] text-[12px] font-bold transition hover:-translate-y-px {{ tier.cta }}" href="{{ path('app_ajouter_pannier', {id: offre.id}) }}">
+                        <svg class="size-4 flex-[0_0_16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6" />
                             <circle cx="10" cy="20" r="1" />
                             <circle cx="18" cy="20" r="1" />
@@ -75,11 +106,11 @@
             {% endfor %}
         </section>
 
-        <section class="offers-note" aria-label="Informations sur l'offre annuelle">
-            <span class="offers-note-mark" aria-hidden="true">W</span>
-            <div>
-                <h2>Optez pour l'année, économisez davantage.</h2>
-                <p>La remise annuelle varie de 10 % à 25 % selon l'offre choisie.</p>
+        <section class="mt-7 flex items-center gap-[18px] rounded-xl border border-line bg-[#f5f8f5] px-7 py-6 max-md:flex-wrap" aria-label="Informations sur l'offre annuelle">
+            <span class="grid size-[42px] flex-[0_0_42px] place-items-center rounded-[13px] bg-brand text-[20px] font-extrabold text-white" aria-hidden="true">W</span>
+            <div class="max-md:flex-[1_1_calc(100%-60px)]">
+                <h2 class="mb-1 text-[16px] tracking-[-0.3px]">Optez pour l'année, économisez davantage.</h2>
+                <p class="m-0 text-[12px] leading-[1.6] text-muted">La remise annuelle varie de 10 % à 25 % selon l'offre choisie.</p>
             </div>
         </section>
     </main>

@@ -3,61 +3,61 @@
 {% block title %}Inscription — Client{% endblock %}
 
 {% block body %}
-    <header class="login-header">
-        <a class="brand" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
-            <span class="brand-mark" aria-hidden="true">W</span>
+    <header class="mx-auto flex h-[82px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-b border-line-soft max-sm:h-[70px] max-sm:w-[min(100%-40px,500px)]">
+        <a class="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.8px] max-sm:text-[16px]" href="{{ path('app_home') }}" aria-label="WorkTogether, accueil">
+            <span class="grid size-[34px] place-items-center rounded-[11px] bg-brand text-[19px] font-extrabold text-white max-sm:size-[31px]" aria-hidden="true">W</span>
             <span>WorkTogether</span>
         </a>
-        <a class="login-back-link" href="{{ path('app_home') }}">← Retour à l'accueil</a>
+        <a class="text-[12px] font-semibold text-[#68766e] hover:text-brand" href="{{ path('app_home') }}">← Retour à l'accueil</a>
     </header>
 
-    <main class="login-page">
-        <section class="login-intro">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> Votre espace WorkTogether</p>
-            <h1>Tout commence<br><span>ensemble.</span></h1>
-            <p class="login-intro-copy">
+    <main class="mx-auto grid min-h-[calc(100vh-165px)] w-[min(1040px,calc(100%-64px))] grid-cols-[1fr_0.82fr] items-center gap-[100px] py-[55px] max-xl:gap-[45px] max-sm:min-h-auto max-sm:w-[min(100%-40px,500px)] max-sm:grid-cols-1 max-sm:gap-[27px] max-sm:pt-[38px] max-sm:pb-[45px]">
+        <section class="relative min-h-[385px] pt-[27px] max-sm:min-h-0 max-sm:pt-[5px]">
+            <p class="mb-[22px] flex items-center gap-[9px] text-[11px] font-bold tracking-[0.3px] text-label uppercase"><span class="size-[7px] rounded-full bg-mint shadow-[0_0_0_4px_#e2f3e9]"></span> Votre espace WorkTogether</p>
+            <h1 class="mb-[18px] text-[length:clamp(44px,5vw,60px)] leading-[1.08] tracking-[-3.5px] max-sm:mb-3 max-sm:text-[45px]">Tout commence<br><span class="text-accent">ensemble.</span></h1>
+            <p class="mb-6 max-w-[380px] text-[14px] leading-[1.8] text-[#68766e] max-sm:mb-[15px] max-sm:text-[13px]">
                 Créez votre espace WorkTogether et profitez d'un accompagnement adapté à votre entreprise.
             </p>
-            <div class="login-benefit">
-                <span class="note-icon" aria-hidden="true">✓</span>
+            <div class="flex items-center gap-[9px] text-[11px] text-[#58665e]">
+                <span class="grid size-[18px] place-items-center rounded-full bg-mist text-[11px] font-bold text-accent" aria-hidden="true">✓</span>
                 <span>Une infrastructure et une équipe à vos côtés.</span>
             </div>
-            <div class="login-decoration" aria-hidden="true">
-                <span class="decoration-ring ring-small"></span>
-                <span class="decoration-ring ring-large"></span>
-                <span class="decoration-dot"></span>
-                <span class="decoration-label">WORK TOGETHER</span>
+            <div class="absolute right-3 bottom-[3px] h-[105px] w-[190px] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#eef5ee,#e3efe6)] max-sm:hidden" aria-hidden="true">
+                <span class="absolute -right-[26px] -bottom-[76px] size-[170px] rounded-full border border-[rgba(63,131,85,0.24)]"></span>
+                <span class="absolute -right-[52px] -bottom-[102px] size-[222px] rounded-full border border-[rgba(63,131,85,0.24)]"></span>
+                <span class="absolute top-[25px] left-[27px] size-[9px] rounded-full bg-mint shadow-[0_0_0_6px_rgba(86,183,141,0.13)]"></span>
+                <span class="absolute bottom-5 left-[27px] text-[8px] font-bold tracking-[1.4px] text-[#62836b]">WORK TOGETHER</span>
             </div>
         </section>
 
-        <section class="login-card register-card" aria-labelledby="register-title">
-            <div class="login-card-heading">
-                <p class="eyebrow">ESPACE CLIENT</p>
-                <h2 id="register-title">Créer un compte client</h2>
-                <p>Inscrivez-vous pour rejoindre WorkTogether.</p>
+        <section class="rounded-[13px] border border-line bg-white px-9 pt-[38px] pb-[29px] shadow-[0_18px_50px_rgba(32,70,43,0.06)] max-sm:px-6 max-sm:pt-[29px] max-sm:pb-6" aria-labelledby="register-title">
+            <div class="mb-[26px]">
+                <p class="mb-[11px] text-[10px] font-bold tracking-[1.65px] text-label">ESPACE CLIENT</p>
+                <h2 class="mb-[7px] text-[29px] tracking-[-1px]" id="register-title">Créer un compte client</h2>
+                <p class="mb-0 text-[12px] text-subtle">Inscrivez-vous pour rejoindre WorkTogether.</p>
             </div>
 
-            <div class="login-form-placeholder">
-                {{ form_start(form, {attr: {class: 'login-form register-form'}}) }}
-                {{ form_row(form.nom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.prenom, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.email, {row_attr: {class: 'register-field register-field-wide'}}) }}
-                {{ form_row(form.motDePasse, {row_attr: {class: 'register-field register-field-wide'}}) }}
-                {{ form_row(form.raisonSociale, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.telephone, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.adresse, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.codePostal, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.ville, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.pays, {row_attr: {class: 'register-field'}}) }}
-                {{ form_row(form.submit, {row_attr: {class: 'register-submit'}}) }}
+            <div class="min-h-[190px]">
+                {{ form_start(form, {attr: {class: 'grid grid-cols-2 gap-x-3 gap-y-[15px] max-sm:grid-cols-1 [&_label]:text-[12px] [&_label]:font-semibold [&_label]:text-text-soft [&_input]:min-h-[42px] [&_input]:w-full [&_input]:rounded-[6px] [&_input]:border [&_input]:border-field [&_input]:px-3 [&_input]:py-2.5 [&_input]:text-text [&_input]:transition [&_input:focus]:border-[#56a77d] [&_input:focus]:shadow-[0_0_0_3px_rgba(86,183,141,0.16)] [&_input:focus]:outline-0 [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_ul]:text-[10px] [&_ul]:text-[#a52c24] [&_button]:mt-[5px] [&_button]:min-h-[46px] [&_button]:w-full [&_button]:cursor-pointer [&_button]:rounded-[6px] [&_button]:border-0 [&_button]:bg-leaf [&_button]:text-[13px] [&_button]:font-bold [&_button]:text-white [&_button:hover]:bg-leaf-dark'}}) }}
+                {{ form_row(form.nom, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.prenom, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.email, {row_attr: {class: 'grid min-w-0 content-start gap-[7px] col-span-full'}}) }}
+                {{ form_row(form.motDePasse, {row_attr: {class: 'grid min-w-0 content-start gap-[7px] col-span-full'}}) }}
+                {{ form_row(form.raisonSociale, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.telephone, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.adresse, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.codePostal, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.ville, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.pays, {row_attr: {class: 'grid min-w-0 content-start gap-[7px]'}}) }}
+                {{ form_row(form.submit, {row_attr: {class: 'col-span-full'}}) }}
                 {{ form_end(form) }}
             </div>
 
-            <p class="login-help">Vous avez déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
+            <p class="m-0 border-t border-divider pt-[18px] text-center text-[10px] text-[#78837d]">Vous avez déjà un compte ? <a class="font-bold text-leaf hover:text-brand" href="{{ path('app_connexion') }}">Se connecter</a></p>
         </section>
     </main>
 
-    <footer class="login-footer">
+    <footer class="mx-auto flex min-h-[66px] w-[min(1160px,calc(100%-64px))] items-center justify-between border-t border-line-soft text-[10px] text-[#7b8780] max-sm:min-h-[60px] max-sm:w-[min(100%-40px,500px)]">
         <span>© {{ "now"|date("Y") }} WorkTogether</span>
         <span>La technologie, en mieux.</span>
     </footer>

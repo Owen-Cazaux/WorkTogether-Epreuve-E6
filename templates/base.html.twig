@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html class="bg-paper font-sans leading-[normal] text-ink antialiased scroll-smooth [font-optical-sizing:auto] [font-synthesis:none] [text-rendering:optimizeLegibility]">
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
@@ -18,15 +18,19 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
+    <body class="min-w-[320px]">
         {% block body %}
 
         {% endblock %}
     </body>
-    <div class="flash-box">
+    {% set alert_styles = {
+        success: 'border-[#badbcc] border-l-[#198754] bg-[#d1e7dd] text-[#0f5132]',
+        error: 'border-[#f5c2c7] border-l-[#dc3545] bg-[#f8d7da] text-[#842029]',
+    } %}
+    <div class="fixed right-5 bottom-10 z-[1000] flex max-w-[350px] flex-col gap-2.5">
         {% for type, messages in app.flashes %}
             {% for message in messages %}
-                <div class="alert alert-{{ type }}">{{ message }}</div>
+                <div class="{% if alert_styles[type] is defined %}rounded-[6px] border border-l-[5px] px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.1)] {{ alert_styles[type] }}{% endif %}">{{ message }}</div>
             {% endfor %}
         {% endfor %}
     </div>

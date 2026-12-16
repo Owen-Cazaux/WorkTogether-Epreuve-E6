@@ -4,7 +4,7 @@ document.addEventListener('click', (event) => {
     {
         return;
     }
-    document.querySelectorAll('.profile-card').forEach((card) => {
-        card.classList.toggle('hidden-profile');
+    document.querySelectorAll('[data-profile-card]').forEach((card) => {
+        card.classList.toggle('hidden');
     });
 });
